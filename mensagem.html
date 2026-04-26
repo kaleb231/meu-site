@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mensagem 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Great Vibes', cursive;
+    text-align: center;
+    background: linear-gradient(to right, #cce6ff, #e6f2ff);
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 80px;
+    color: #0066cc;
+    font-size: 48px;
+}
+
+p {
+    font-size: 34px;
+    color: #333;
+    margin: 20px;
+    min-height: 40px;
+}
+
+/* botão */
+a {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: Arial;
+}
+
+a:hover {
+    background: #0056b3;
+}
+
+/* botão secreto */
+.secret {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #00aaff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* estrelas */
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    animation: piscar 2s infinite;
+}
+
+@keyframes piscar {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💌 Para Mariah</h1>
+
+<p id="texto1"></p>
+<p id="texto2"></p>
+<p id="texto3"></p>
+
+<a href="index.html">⬅️ Voltar ao menu</a>
+
+<br>
+
+<button class="secret" onclick="surpresa()">Mensagem secreta 💙</button>
+
+<script>
+/* texto digitando */
+const textos = [
+    "Mariah, você é muito especial pra mim",
+    "Seu sorriso ilumina tudo",
+    "Eu gosto muito de você"
+];
+
+let i = 0;
+let j = 0;
+
+function escrever() {
+    if (i < textos.length) {
+        if (j < textos[i].length) {
+            document.getElementById("texto" + (i+1)).innerHTML += textos[i].charAt(j);
+            j++;
+            setTimeout(escrever, 60);
+        } else {
+            i++;
+            j = 0;
+            setTimeout(escrever, 300);
+        }
+    }
+}
+
+escrever();
+
+/* mensagem secreta */
+function surpresa() {
+    alert("Você é muito importante pra mim 💙");
+}
+
+/* estrelas */
+function criarEstrela() {
+    const star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(star);
+}
+
+for (let i = 0; i < 40; i++) {
+    criarEstrela();
+}
+</script>
+
+</body>
+</html>

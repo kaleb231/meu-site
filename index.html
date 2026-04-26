@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Menu da Mariah 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #cce6ff, #e6f2ff);
+    overflow: hidden;
+}
+
+/* título animado */
+h1 {
+    margin-top: 80px;
+    color: #0066cc;
+    animation: subir 2s ease-in-out infinite alternate;
+}
+
+@keyframes subir {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+/* menu */
+.menu {
+    margin-top: 50px;
+}
+
+/* botões animados */
+a {
+    display: block;
+    margin: 20px auto;
+    width: 220px;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 18px;
+    transition: 0.3s;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+a:hover {
+    background: #0056b3;
+    transform: scale(1.1);
+}
+
+/* flutuação dos botões */
+@keyframes flutuar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+
+/* corações de fundo */
+.heart {
+    position: absolute;
+    top: -10px;
+    color: #007bff;
+    font-size: 18px;
+    animation: cair 5s linear infinite;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>💙 Menu da Mariah 💙</h1>
+
+<div class="menu">
+    <a href="mensagem.html">💌 Mensagem</a>
+    <a href="foto.html">📸 Fotos da Mariah</a>
+</div>
+
+<script>
+/* corações animados */
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💙";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
